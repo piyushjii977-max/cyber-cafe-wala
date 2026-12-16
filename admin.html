@@ -12,10 +12,11 @@
   <header class="topbar">
     <a class="brand" href="admin.html">
       <span class="brandmark">CCW</span>
-      <span><b>CYBER CAFE WALA</b><small>Owner Admin Dashboard</small></span>
+      <span><b>CYBER CAFE WALA</b><small>Owner Admin Dashboard v6</small></span>
     </a>
     <div class="top-actions">
       <span id="syncBadge" class="badge-mode local">Local Mode</span>
+      <button id="themeToggle" class="ghost icon-btn" title="Dark / Light Mode">🌙</button>
       <a href="index.html" class="ghost sm">Customer App</a>
       <button id="adminLogout" class="ghost sm" hidden>🔒 Lock</button>
     </div>
@@ -27,7 +28,7 @@
       <div class="pin-icon">🔐</div>
       <span class="eyebrow">OWNER ACCESS</span>
       <h2 style="margin:4px 0 6px">Admin Dashboard</h2>
-      <p class="muted" style="margin:0 0 18px">Default PIN: <b>2468</b> (Settings se change kar sakte hain)</p>
+      <p class="muted" style="margin:0 0 18px">Default PIN: <b>2468</b></p>
       <form id="pinForm" class="modern-form">
         <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter Admin PIN" style="text-align:center;font-size:18px;letter-spacing:6px" required>
         <button class="btn" type="submit" style="padding:12px">Unlock Admin Panel →</button>
@@ -40,9 +41,10 @@
     <aside class="sidebar">
       <span class="side-title">Management</span>
       <button class="side-btn active" data-tab="customersTab">👥 Customer Data</button>
-      <button class="side-btn" data-tab="ordersTab">📋 All Orders</button>
+      <button class="side-btn" data-tab="ordersTab">📋 All Orders &amp; Docs</button>
       <button class="side-btn" data-tab="pricesTab">💰 Service Prices</button>
-      <button class="side-btn" data-tab="settingsTab">⚙️ Settings &amp; Backup</button>
+      <button class="side-btn" data-tab="shopTab">🏪 Shop, UPI &amp; Notice</button>
+      <button class="side-btn" data-tab="settingsTab">⚙️ Security &amp; Backup</button>
       <div class="side-footer">
         <b>CYBER CAFE WALA</b><br>
         Sarmera, Nalanda, Bihar
@@ -92,13 +94,13 @@
             <tbody id="customersTableBody"></tbody>
           </table>
         </div>
-        <div id="customersEmpty" class="empty" hidden>Abhi koi customer data nahi hai. Settings tab se Demo Order add karke test karein!</div>
+        <div id="customersEmpty" class="empty" hidden>Abhi koi customer data nahi hai. Security &amp; Backup tab se Demo Order add karke test karein!</div>
       </section>
 
-      <!-- TAB 2: ORDERS -->
+      <!-- TAB 2: ORDERS & ATTACHED DOCS -->
       <section id="ordersTab" class="card tab-pane" hidden>
         <div class="toolbar">
-          <input id="orderSearch" placeholder="🔍 Search order ID, customer name, phone, service...">
+          <input id="orderSearch" placeholder="🔍 Search order ID, customer, phone, service, UTR...">
           <button id="exportOrdersCsv" class="btn outline sm">⬇ Export Orders CSV</button>
         </div>
         <div class="chip-bar" id="statusChips">
@@ -119,7 +121,43 @@
         <button id="savePricesBtn" class="btn">💾 Save All Prices</button>
       </section>
 
-      <!-- TAB 4: SETTINGS -->
+      <!-- TAB 4: SHOP SETTINGS (UPI, WHATSAPP, TIMING, NOTICE) -->
+      <section id="shopTab" class="card tab-pane" hidden>
+        <h3 style="margin:0 0 4px">Shop Profile, UPI QR, WhatsApp &amp; Notice Banner</h3>
+        <p class="muted" style="margin:0 0 16px">Yeh sabhi details customer app me live dikhengi.</p>
+        <form id="shopSettingsForm" class="modern-form" style="max-width:680px">
+          <div class="formrow">
+            <label>Shop Name<input id="cfgShopName" required></label>
+            <label>Location<input id="cfgLocation" required></label>
+          </div>
+          <div class="formrow">
+            <label>Shop Timing<input id="cfgTiming" placeholder="Open Daily · 8:00 AM – 8:00 PM"></label>
+            <label>Shop Status
+              <select id="cfgIsOpen">
+                <option value="1">🟢 Open Now</option>
+                <option value="0">🔴 Closed</option>
+              </select>
+            </label>
+          </div>
+          <label>Scrolling Notice Banner (Top bar me chalega)
+            <textarea id="cfgNotice" rows="2" placeholder="📢 Aaj PM Kisan KYC aur PAN Card ban raha hai..."></textarea>
+          </label>
+          <div class="formrow">
+            <label>Shop UPI ID (QR Payment ke liye)
+              <input id="cfgUpiId" placeholder="yourname@okaxis / 9876543210@ybl">
+            </label>
+            <label>UPI Receiver Name
+              <input id="cfgUpiName" placeholder="CYBER CAFE WALA">
+            </label>
+          </div>
+          <label>WhatsApp Support Number (91 ke saath, bina +)
+            <input id="cfgWhatsapp" inputmode="numeric" placeholder="919876543210">
+          </label>
+          <button class="btn" type="submit" style="width:fit-content">💾 Save Shop Settings</button>
+        </form>
+      </section>
+
+      <!-- TAB 5: SECURITY & BACKUP -->
       <section id="settingsTab" class="card tab-pane" hidden>
         <h3 style="margin:0 0 8px">Change Admin PIN</h3>
         <div class="toolbar" style="max-width:420px">
@@ -139,10 +177,10 @@
     </main>
   </div>
 
-  <!-- Customer Detail Modal -->
+  <!-- Customer Detail / Document Viewer Modal -->
   <dialog id="custModal">
     <div class="dialog-head">
-      <b id="custModalTitle">Customer Profile</b>
+      <b id="custModalTitle">Details</b>
       <button class="ghost sm" id="closeCustModal" type="button">✕</button>
     </div>
     <div id="custModalBody"></div>

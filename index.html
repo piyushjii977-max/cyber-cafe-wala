@@ -11,12 +11,25 @@
   <title>CYBER CAFE WALA</title>
 </head>
 <body>
+  <!-- Scrolling Notice Banner -->
+  <div class="notice-bar" id="noticeBar">
+    <div class="notice-track" id="noticeText">📢 Aaj PM Kisan KYC, PAN Card, Online Exam Form aur Passport Size Photo turant ban raha hai!</div>
+  </div>
+
+  <!-- Sticky App Bar -->
   <header class="topbar">
     <a class="brand" href="#home">
       <span class="brandmark">CCW</span>
-      <span><b>CYBER CAFE WALA</b><small>Sarmera, Nalanda, Bihar</small></span>
+      <span><b id="shopNameTop">CYBER CAFE WALA</b><small id="shopLocTop">Sarmera, Nalanda, Bihar</small></span>
     </a>
     <div class="top-actions">
+      <div class="theme-dots" title="Theme Color">
+        <button class="tdot active" data-acc="blue" style="background:#2563eb" aria-label="Blue"></button>
+        <button class="tdot" data-acc="emerald" style="background:#059669" aria-label="Green"></button>
+        <button class="tdot" data-acc="violet" style="background:#7c3aed" aria-label="Violet"></button>
+        <button class="tdot" data-acc="orange" style="background:#ea580c" aria-label="Orange"></button>
+      </div>
+      <button id="themeToggle" class="ghost icon-btn" title="Dark / Light Mode">🌙</button>
       <button id="langToggle" class="ghost sm">हिंदी</button>
       <a href="admin.html" class="ghost sm" data-en="Admin" data-hi="एडमिन">Admin</a>
     </div>
@@ -27,26 +40,29 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="status-pill"><i class="dot-live"></i> <span data-en="OPEN NOW · SARMERA DIGITAL CENTER" data-hi="खुला है · सरमेरा डिजिटल सेवा केंद्र">OPEN NOW · SARMERA DIGITAL CENTER</span></span>
+          <span class="status-pill">
+            <i class="dot-live" id="shopDot"></i>
+            <span id="shopTimingBadge">Open Daily · 8:00 AM – 8:00 PM</span>
+          </span>
           <h1 data-en="Digital services,<br><em>fast &amp; hassle-free.</em>" data-hi="डिजिटल सेवाएं,<br><em>अब और भी आसान।</em>">Digital services,<br><em>fast &amp; hassle-free.</em></h1>
-          <p data-en="Book online forms, PAN, Aadhaar print, photo scan &amp; bill payments right from your phone and track status live." data-hi="ऑनलाइन फॉर्म, पैन कार्ड, आधार प्रिंट, फोटो स्कैन और बिल भुगतान अपने फोन से बुक करें और स्टेटस लाइव देखें।">Book online forms, PAN, Aadhaar print, photo scan &amp; bill payments right from your phone and track status live.</p>
+          <p data-en="Book online forms, PAN, Aadhaar print, upload documents from phone, pay via UPI &amp; track your order live." data-hi="ऑनलाइन फॉर्म, पैन कार्ड, आधार प्रिंट बुक करें, फोन से डॉक्यूमेंट अपलोड करें, UPI से भुगतान करें और स्टेटस लाइव देखें।">Book online forms, PAN, Aadhaar print, upload documents from phone, pay via UPI &amp; track your order live.</p>
           <div class="hero-cta">
             <a class="btn light" href="#services" data-en="Explore Services ↓" data-hi="सेवाएं देखें ↓">Explore Services ↓</a>
-            <a class="btn outline" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)" href="#orders" data-en="Track Order" data-hi="ऑर्डर ट्रैक करें">Track Order</a>
+            <a class="btn outline" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.28)" href="#orders" data-en="Track Order" data-hi="ऑर्डर ट्रैक करें">Track Order</a>
           </div>
         </div>
         <div class="hero-cards">
           <div class="mini-feature">
-            <div class="m-ico">⚡</div>
-            <div><b data-en="Quick Booking" data-hi="तुरंत बुकिंग">Quick Booking</b><small data-en="Submit request in 30 seconds" data-hi="30 सेकंड में अनुरोध भेजें">Submit request in 30 seconds</small></div>
+            <div class="m-ico">📎</div>
+            <div><b data-en="Upload Docs Online" data-hi="डॉक्यूमेंट अपलोड करें">Upload Docs Online</b><small data-en="Send photo, Aadhaar or PDF safely" data-hi="फोटो या PDF सीधे फोन से भेजें">Send photo, Aadhaar or PDF safely</small></div>
           </div>
           <div class="mini-feature">
-            <div class="m-ico">📍</div>
-            <div><b data-en="Live Status Updates" data-hi="लाइव स्टेटस अपडेट">Live Status Updates</b><small data-en="Track Pending to Completed" data-hi="काम पूरा होने तक हर अपडेट">Track Pending to Completed</small></div>
+            <div class="m-ico">💳</div>
+            <div><b data-en="Instant UPI QR Pay" data-hi="तुरंत UPI QR भुगतान">Instant UPI QR Pay</b><small data-en="PhonePe, GPay &amp; Paytm supported" data-hi="PhonePe, GPay और Paytm से पेमेंट">PhonePe, GPay &amp; Paytm supported</small></div>
           </div>
           <div class="mini-feature">
-            <div class="m-ico">🛡️</div>
-            <div><b data-en="Trusted Local Cafe" data-hi="भरोसेमंद लोकल कैफे">Trusted Local Cafe</b><small data-en="Transparent shop pricing" data-hi="सही और पारदर्शी शुल्क">Transparent shop pricing</small></div>
+            <div class="m-ico">💬</div>
+            <div><b data-en="WhatsApp Support" data-hi="व्हाट्सएप सहायता">WhatsApp Support</b><small data-en="Direct chat with cafe owner" data-hi="सीधे कैफे मालिक से बात करें">Direct chat with cafe owner</small></div>
           </div>
         </div>
       </div>
@@ -57,7 +73,7 @@
       <div class="acc-left">
         <div class="avatar" id="accAvatar">👤</div>
         <div>
-          <b id="accountTitle">Customer account / ग्राहक खाता</b>
+          <b id="accountTitle">Customer Account</b>
           <small id="accountSub">Login with your mobile number to book &amp; track orders.</small>
         </div>
       </div>
@@ -80,19 +96,20 @@
     </div>
     <div id="serviceGrid" class="services-grid"></div>
 
-    <!-- Booking Form Card -->
+    <!-- Booking Card with Document Upload -->
     <section class="booking-card" id="booking">
       <div>
         <span class="eyebrow" data-en="SERVICE REQUEST" data-hi="सेवा अनुरोध">SERVICE REQUEST</span>
         <h2 style="margin:4px 0 8px" data-en="Book your service" data-hi="सेवा बुक करें">Book your service</h2>
-        <p class="muted" style="margin:0" data-en="Select any service above and fill your details. Our cafe will confirm the final fee before starting." data-hi="ऊपर से कोई सेवा चुनें और जानकारी भरें। काम शुरू करने से पहले कैफे अंतिम शुल्क की पुष्टि करेगा।">Select any service above and fill your details. Our cafe will confirm the final fee before starting.</p>
+        <p class="muted" style="margin:0" data-en="Select a service above, attach your photo/document (optional), and pay easily via UPI QR after booking." data-hi="ऊपर से सेवा चुनें, अपना फोटो/डॉक्यूमेंट अपलोड करें (वैकल्पिक), और बुकिंग के बाद UPI QR से भुगतान करें।">Select a service above, attach your photo/document (optional), and pay easily via UPI QR after booking.</p>
         <div class="price-box" id="pricePreview">👆 Tap a service card above to view fee.</div>
         <div class="booking-steps">
-          <div class="step-item"><span class="step-num">1</span><span data-en="Select service &amp; submit details" data-hi="सेवा चुनें और विवरण भेजें">Select service &amp; submit details</span></div>
-          <div class="step-item"><span class="step-num">2</span><span data-en="Cafe reviews &amp; starts your work" data-hi="कैफे आपका काम शुरू करेगा">Cafe reviews &amp; starts your work</span></div>
-          <div class="step-item"><span class="step-num">3</span><span data-en="Collect printout / digital copy" data-hi="प्रिंटआउट या डिजिटल कॉपी प्राप्त करें">Collect printout / digital copy</span></div>
+          <div class="step-item"><span class="step-num">1</span><span data-en="Select service &amp; upload photo/PDF" data-hi="सेवा चुनें और फोटो/PDF अपलोड करें">Select service &amp; upload photo/PDF</span></div>
+          <div class="step-item"><span class="step-num">2</span><span data-en="Pay via UPI QR or at shop counter" data-hi="UPI QR या दुकान पर भुगतान करें">Pay via UPI QR or at shop counter</span></div>
+          <div class="step-item"><span class="step-num">3</span><span data-en="Track live status &amp; collect work" data-hi="लाइव स्टेटस देखें और काम प्राप्त करें">Track live status &amp; collect work</span></div>
         </div>
       </div>
+
       <form id="bookingForm" class="modern-form">
         <label>
           <span data-en="Selected service" data-hi="चुनी गई सेवा">Selected service</span>
@@ -116,11 +133,24 @@
           <span data-en="Work details / instructions" data-hi="काम का विवरण / निर्देश">Work details / instructions</span>
           <textarea id="details" required rows="3" placeholder="Explain what you need..."></textarea>
         </label>
+
+        <!-- Document / Photo Upload -->
+        <div>
+          <label style="margin-bottom:6px"><span data-en="Attach Photo / Document (Optional — JPG, PNG, PDF)" data-hi="फोटो / डॉक्यूमेंट अपलोड करें (वैकल्पिक — JPG, PNG, PDF)">Attach Photo / Document (Optional — JPG, PNG, PDF)</span></label>
+          <div class="upload-box" id="uploadTrigger">
+            <input type="file" id="docFile" accept="image/*,.pdf" hidden>
+            <div style="font-size:22px">📎</div>
+            <div style="font-size:13px;font-weight:700" data-en="Tap to choose Photo, Aadhaar or PDF" data-hi="फोटो, आधार या PDF चुनने के लिए टैप करें">Tap to choose Photo, Aadhaar or PDF</div>
+            <small class="muted">Images auto-compressed · PDF max 500 KB</small>
+            <div id="uploadPreview" class="upload-preview" hidden></div>
+          </div>
+        </div>
+
         <label class="consent">
           <input type="checkbox" id="consent" required>
           <span data-en="I agree to be contacted by CYBER CAFE WALA regarding this order." data-hi="मैं इस ऑर्डर के लिए CYBER CAFE WALA द्वारा संपर्क किए जाने की सहमति देता/देती हूं।">I agree to be contacted by CYBER CAFE WALA regarding this order.</span>
         </label>
-        <button class="btn" type="submit" style="padding:13px" data-en="Submit Request →" data-hi="सेवा अनुरोध भेजें →">Submit Request →</button>
+        <button class="btn" type="submit" style="padding:13px" data-en="Submit Request &amp; Pay →" data-hi="अनुरोध भेजें और भुगतान करें →">Submit Request &amp; Pay →</button>
       </form>
     </section>
 
@@ -136,6 +166,12 @@
     </section>
   </main>
 
+  <!-- Floating WhatsApp Support Button -->
+  <a id="waFloatBtn" class="wa-float" target="_blank" rel="noopener" href="https://wa.me/919999999999">
+    <span style="font-size:20px">💬</span>
+    <span class="wa-txt">WhatsApp Help</span>
+  </a>
+
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav">
     <a class="bnav-item active" href="#home"><span>🏠</span>Home</a>
@@ -144,13 +180,13 @@
     <a class="bnav-item" href="#orders"><span>📦</span>Orders</a>
   </nav>
 
-  <!-- Login Modal -->
+  <!-- Login Dialog -->
   <dialog id="loginDialog">
     <div class="dialog-head">
       <b>📱 Customer Login / ग्राहक लॉगिन</b>
       <button class="ghost sm" id="closeLogin" type="button">✕</button>
     </div>
-    <p class="muted" style="margin-top:0">Enter your 10-digit mobile number to access your orders.</p>
+    <p class="muted" style="margin-top:0">Enter your 10-digit mobile number to book &amp; track orders.</p>
     <form id="loginForm" class="modern-form">
       <label>Mobile number / मोबाइल नंबर
         <input id="loginPhone" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number">
@@ -159,10 +195,35 @@
         <label>Demo OTP
           <input id="otpInput" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit OTP">
         </label>
-        <small class="muted" id="demoOtpText" style="display:block;margin-top:6px;font-weight:700;color:#2563eb"></small>
+        <small id="demoOtpText" style="display:block;margin-top:6px;font-weight:700;color:var(--primary)"></small>
       </div>
       <button class="btn" id="loginSubmit" type="submit">Send OTP / OTP भेजें</button>
     </form>
+  </dialog>
+
+  <!-- UPI QR Payment Dialog -->
+  <dialog id="upiDialog">
+    <div class="dialog-head">
+      <b>💳 UPI Payment / भुगतान करें</b>
+      <button class="ghost sm" id="closeUpi" type="button">✕</button>
+    </div>
+    <div id="upiOrderInfo" class="muted" style="margin-bottom:8px;font-size:13px"></div>
+    <div class="qr-box">
+      <img id="upiQrImg" alt="UPI QR Code">
+      <div style="font-size:20px;font-weight:850;margin-top:6px" id="upiAmountText">₹0</div>
+      <div class="upi-id-pill">
+        <span id="upiIdDisplay">cybercafewala@upi</span>
+        <button type="button" class="ghost sm" id="copyUpiBtn" style="padding:3px 8px">Copy</button>
+      </div>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:12px">
+      <a id="upiDeepLink" class="btn upi" href="#">⚡ Open PhonePe / GPay / Paytm</a>
+      <form id="utrForm" style="display:flex;gap:8px">
+        <input id="utrInput" placeholder="Enter 12-digit UTR / Ref No." required>
+        <button class="btn sm" type="submit">Submit UTR</button>
+      </form>
+      <button type="button" class="ghost sm" id="payLaterBtn">Pay Later at Shop Counter</button>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status"></div>
