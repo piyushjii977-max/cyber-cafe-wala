@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Admin Panel — CYBER CAFE WALA</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="admin.html">
+      <span class="brandmark">CCW</span>
+      <span><b>CYBER CAFE WALA</b><small>Owner Admin Dashboard</small></span>
+    </a>
+    <div class="top-actions">
+      <span id="syncBadge" class="badge-mode local">Local Mode</span>
+      <a href="index.html" class="ghost sm">Customer App</a>
+      <button id="adminLogout" class="ghost sm" hidden>🔒 Lock</button>
+    </div>
+  </header>
+
+  <!-- PIN Lock Screen -->
+  <section id="pinGate" class="pin-wrap">
+    <div class="pin-card">
+      <div class="pin-icon">🔐</div>
+      <span class="eyebrow">OWNER ACCESS</span>
+      <h2 style="margin:4px 0 6px">Admin Dashboard</h2>
+      <p class="muted" style="margin:0 0 18px">Default PIN: <b>2468</b> (Settings se change kar sakte hain)</p>
+      <form id="pinForm" class="modern-form">
+        <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter Admin PIN" style="text-align:center;font-size:18px;letter-spacing:6px" required>
+        <button class="btn" type="submit" style="padding:12px">Unlock Admin Panel →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Admin Layout -->
+  <div id="adminDashboard" class="admin-layout" hidden>
+    <aside class="sidebar">
+      <span class="side-title">Management</span>
+      <button class="side-btn active" data-tab="customersTab">👥 Customer Data</button>
+      <button class="side-btn" data-tab="ordersTab">📋 All Orders</button>
+      <button class="side-btn" data-tab="pricesTab">💰 Service Prices</button>
+      <button class="side-btn" data-tab="settingsTab">⚙️ Settings &amp; Backup</button>
+      <div class="side-footer">
+        <b>CYBER CAFE WALA</b><br>
+        Sarmera, Nalanda, Bihar
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-ico" style="background:#eff6ff;color:#2563eb">👥</div>
+          <div><small>Total Customers</small><b id="statCustomers">0</b></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-ico" style="background:#f5f3ff;color:#7c3aed">📋</div>
+          <div><small>Total Orders</small><b id="statOrders">0</b></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-ico" style="background:#fef3c7;color:#d97706">⏳</div>
+          <div><small>Pending Queue</small><b id="statPending">0</b></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-ico" style="background:#dcfce7;color:#16a34a">₹</div>
+          <div><small>Paid Revenue</small><b id="statRevenue">₹0</b></div>
+        </div>
+      </div>
+
+      <!-- TAB 1: CUSTOMER DATA -->
+      <section id="customersTab" class="card tab-pane">
+        <div class="toolbar">
+          <input id="custSearch" placeholder="🔍 Search customer by name, mobile, or email...">
+          <button id="exportCustomersCsv" class="btn outline sm">⬇ Export Customers CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Mobile</th>
+                <th>Email</th>
+                <th>Orders</th>
+                <th>Total Spend</th>
+                <th>Last Visit</th>
+                <th>Quick Actions</th>
+              </tr>
+            </thead>
+            <tbody id="customersTableBody"></tbody>
+          </table>
+        </div>
+        <div id="customersEmpty" class="empty" hidden>Abhi koi customer data nahi hai. Settings tab se Demo Order add karke test karein!</div>
+      </section>
+
+      <!-- TAB 2: ORDERS -->
+      <section id="ordersTab" class="card tab-pane" hidden>
+        <div class="toolbar">
+          <input id="orderSearch" placeholder="🔍 Search order ID, customer name, phone, service...">
+          <button id="exportOrdersCsv" class="btn outline sm">⬇ Export Orders CSV</button>
+        </div>
+        <div class="chip-bar" id="statusChips">
+          <button class="chip active" data-st="ALL">All (<span id="cAll">0</span>)</button>
+          <button class="chip" data-st="Pending">Pending (<span id="cPen">0</span>)</button>
+          <button class="chip" data-st="In Progress">In Progress (<span id="cProg">0</span>)</button>
+          <button class="chip" data-st="Completed">Completed (<span id="cDone">0</span>)</button>
+          <button class="chip" data-st="Cancelled">Cancelled (<span id="cCan">0</span>)</button>
+        </div>
+        <div id="adminOrdersList"></div>
+      </section>
+
+      <!-- TAB 3: PRICES -->
+      <section id="pricesTab" class="card tab-pane" hidden>
+        <h3 style="margin:0 0 4px">Edit Service Rates (₹)</h3>
+        <p class="muted" style="margin:0 0 12px">Yahan jo rate save karenge, wahi customer app me turant update hoga.</p>
+        <div id="priceEditor" class="price-editor"></div>
+        <button id="savePricesBtn" class="btn">💾 Save All Prices</button>
+      </section>
+
+      <!-- TAB 4: SETTINGS -->
+      <section id="settingsTab" class="card tab-pane" hidden>
+        <h3 style="margin:0 0 8px">Change Admin PIN</h3>
+        <div class="toolbar" style="max-width:420px">
+          <input id="newPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="New 4-8 digit PIN">
+          <button id="savePinBtn" class="btn sm">Update PIN</button>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <h3 style="margin:0 0 6px">Cloud Sync Status</h3>
+        <p id="cloudStatusText" class="muted" style="margin-top:0"></p>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <h3 style="margin:0 0 10px">Backup &amp; Quick Test</h3>
+        <div class="action-row">
+          <button id="downloadBackupBtn" class="btn outline sm">⬇ Download JSON Backup</button>
+          <button id="addDemoBtn" class="ghost sm">+ Add Demo Customer Order</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Customer Detail Modal -->
+  <dialog id="custModal">
+    <div class="dialog-head">
+      <b id="custModalTitle">Customer Profile</b>
+      <button class="ghost sm" id="closeCustModal" type="button">✕</button>
+    </div>
+    <div id="custModalBody"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
